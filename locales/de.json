@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} von den {cap} Spielen, die ein kostenloses Konto in seinem Profil zeigt.",
  "sync.profile_cap": "Du hast {n} Spiele für dein Profil gewählt, aber ein kostenloses Konto zeigt {cap}: die ersten {cap}, die du auf eine Disc gelegt hast. Blende einige aus oder unterstütze das Projekt auf Ko-fi (pimpmysteam.com/donate), um alle zu zeigen.",
  "action.reload_cover": "Cover neu laden",
- "cover.reloaded": "Cover wird neu gesucht…"
+ "cover.reloaded": "Cover wird neu gesucht…",
+ "settings.about": "Über",
+ "settings.check_updates": "Nach Updates suchen",
+ "settings.checking": "Suche…",
+ "settings.up_to_date": "Du bist auf dem neuesten Stand — {version} ist die aktuelle Version.",
+ "settings.update_available": "Steam Shelf {version} ist verfügbar.",
+ "settings.update_download": "Herunterladen",
+ "settings.update_failed": "Updates konnten nicht geprüft werden: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

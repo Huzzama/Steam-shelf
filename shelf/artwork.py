@@ -20,6 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import config
+from shelf import net
 
 API = "https://www.steamgriddb.com/api/v2"
 KEY_PAGE = "https://www.steamgriddb.com/profile/preferences/api"
@@ -88,7 +89,7 @@ def _api(path: str, k: str | None = None) -> dict:
         "Authorization": f"Bearer {k if k is not None else key()}",
         "User-Agent": f"SteamShelf/{config.VERSION} (+https://pimpmysteam.com)"})
     try:
-        with urllib.request.urlopen(req, timeout=15) as r:       # noqa: S310 — fixed https host
+        with net.urlopen(req, 15) as r:       # noqa: S310 — fixed https host
             return json.loads(r.read(4 * 1024 * 1024) or b"{}")
     except urllib.error.HTTPError as e:
         if e.code in (401, 403):
@@ -166,7 +167,7 @@ def fetch(url: str, limit: int = 12 * 1024 * 1024) -> bytes:
         raise ArtworkError("server")
     req = urllib.request.Request(url, headers={"User-Agent": f"SteamShelf/{config.VERSION}"})
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:       # noqa: S310 — SteamGridDB CDN only
+        with net.urlopen(req, 20) as r:       # noqa: S310 — SteamGridDB CDN only
             return r.read(limit)
     except (urllib.error.URLError, TimeoutError, OSError):
         raise ArtworkError("offline") from None

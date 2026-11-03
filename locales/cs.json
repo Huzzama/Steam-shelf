@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} z {cap} her, které bezplatný účet zobrazuje na profilu.",
  "sync.profile_cap": "Vybral(a) sis {n} her na profil, ale bezplatný účet jich zobrazuje {cap}: prvních {cap}, které jsi dal(a) na disk. Některé skryj, nebo nás podpoř na Ko-fi (pimpmysteam.com/donate) a zobraz je všechny.",
  "action.reload_cover": "Znovu načíst obal",
- "cover.reloaded": "Obal se znovu hledá…"
+ "cover.reloaded": "Obal se znovu hledá…",
+ "settings.about": "O aplikaci",
+ "settings.check_updates": "Zkontrolovat aktualizace",
+ "settings.checking": "Kontroluji…",
+ "settings.up_to_date": "Máte nejnovější verzi — {version} je poslední vydání.",
+ "settings.update_available": "Je k dispozici Steam Shelf {version}.",
+ "settings.update_download": "Stáhnout",
+ "settings.update_failed": "Aktualizace se nepodařilo zkontrolovat: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} av de {cap} spel som ett gratiskonto visar på sin profil.",
  "sync.profile_cap": "Du valde {n} spel till din profil, men ett gratiskonto visar {cap}: de första {cap} du lagt på en skiva. Dölj några, eller stötta på Ko-fi (pimpmysteam.com/donate) för att visa alla.",
  "action.reload_cover": "Ladda om omslaget",
- "cover.reloaded": "Letar efter omslaget igen…"
+ "cover.reloaded": "Letar efter omslaget igen…",
+ "settings.about": "Om",
+ "settings.check_updates": "Sök efter uppdateringar",
+ "settings.checking": "Söker…",
+ "settings.up_to_date": "Du är uppdaterad — {version} är den senaste versionen.",
+ "settings.update_available": "Steam Shelf {version} finns tillgänglig.",
+ "settings.update_download": "Ladda ner",
+ "settings.update_failed": "Kunde inte söka efter uppdateringar: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

@@ -256,8 +256,10 @@ def _records(buf: bytes, block: int):
         yield raw, bool(rec[25] & 0x02), _both32(rec, 2), _both32(rec, 10)
 
 
-def _volume(img: _Image) -> Optional[tuple[int, int, bool]]:
-    """(root lba, root size, joliet) of the best volume descriptor; None if this is not ISO 9660."""
+def _volumes(img: _Image) -> Optional[list[tuple[int, int, int, bool]]]:
+    """[(root lba, root size, block, joliet)…], Joliet first; None if this is not ISO 9660.
+    Joliet goes first because it keeps the real names: an image made by Windows (IMAPI) uses
+    ISO 9660 level 1 in the primary tree, where STEAMSHELF becomes STEAMSHE and DISC.JSON DISC.JSO."""
     primary = joliet = None
     for n in range(16, 32):                          # descriptors start at sector 16, end with type 255
         d = img.read(n, SECTOR)
@@ -269,17 +271,11 @@ def _volume(img: _Image) -> Optional[tuple[int, int, bool]]:
         root = d[156:190]
         entry = (_both32(root, 2), _both32(root, 10), int.from_bytes(d[128:130], "little") or SECTOR)
         if kind == 1 and primary is None:
-            primary = entry
+            primary = entry + (False,)
         elif kind == 2 and d[88:90] == b"%/" and joliet is None:      # Joliet: UCS-2 names
-            joliet = entry
-    best, is_joliet = (primary, False) if primary else (joliet, True)
-    if best is None:
-        return None
-    lba, size, block = best
-    if block not in (512, 1024, 2048):
-        return None
-    img.block = block
-    return lba, size, is_joliet
+            joliet = entry + (True,)
+    found = [v for v in (joliet, primary) if v is not None and v[2] in (512, 1024, 2048)]
+    return found or None
 
 
 def _name(raw: bytes, joliet: bool) -> str:
@@ -295,22 +291,29 @@ def image_file(fp, path: str, limit: int) -> tuple[Optional[bytes], bool]:
     `path` like "STEAMSHELF/DISC.JSON"; at most `limit` + 1 bytes are read."""
     img = _Image(fp)
     try:
-        vol = _volume(img)
-        if vol is None:
+        vols = _volumes(img)
+        if vols is None:
             return None, False
-        lba, size, joliet = vol
-        parts = [p.upper() for p in path.split("/") if p]
-        for i, part in enumerate(parts):
-            listing = img.read(lba, min(size, _MAX_DIR))
-            last = i == len(parts) - 1
-            hit = next(((l, s) for raw, is_dir, l, s in _records(listing, img.block)
-                        if _name(raw, joliet) == part and is_dir != last), None)
-            if hit is None:
-                return None, True
-            lba, size = hit
-        return img.read(lba, min(size, limit + 1)), True
+        for root_lba, root_size, block, joliet in vols:
+            img.block = block
+            data = _find(img, root_lba, root_size, joliet, [p.upper() for p in path.split("/") if p], limit)
+            if data is not None:
+                return data, True
+        return None, True
     except (OSError, ValueError, OverflowError):
         return None, False
+
+
+def _find(img: _Image, lba: int, size: int, joliet: bool, parts: list[str], limit: int) -> Optional[bytes]:
+    for i, part in enumerate(parts):
+        listing = img.read(lba, min(size, _MAX_DIR))
+        last = i == len(parts) - 1
+        hit = next(((l, s) for raw, is_dir, l, s in _records(listing, img.block)
+                    if _name(raw, joliet) == part and is_dir != last), None)
+        if hit is None:
+            return None
+        lba, size = hit
+    return img.read(lba, min(size, limit + 1))
 
 
 def read_tag_from_image(fp) -> tuple[Optional[DiscTag], bool]:

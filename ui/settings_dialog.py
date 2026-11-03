@@ -6,7 +6,8 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QWidget
 
-from shelf import account, artwork, autostart, family, i18n, settings
+import config
+from shelf import account, artwork, autostart, family, i18n, settings, updates
 from shelf.i18n import t
 from ui.async_bridge import run_async
 from ui.components import Button, Card, Divider, IconButton, TextField, hbox, label, scroll_area, vbox
@@ -154,6 +155,23 @@ class SettingsDialog(QDialog):
         lay.addLayout(row)
         lay.addWidget(label(t("settings.launch_help"), "muted", wrap=True))
 
+        # about
+        lay.addWidget(Divider())
+        lay.addWidget(label(t("settings.about"), "eyebrow"))
+        self.about = Card(padding=SP["md"], spacing=SP["sm"])
+        lay.addWidget(self.about)
+        self.about_status = label(t("settings.version", version=config.VERSION), "body", wrap=True)
+        self.about.body.addWidget(self.about_status)
+        urow = hbox(spacing=SP["sm"])
+        self.btn_updates = Button(t("settings.check_updates"), "default", "refresh-cw", on_click=self._check_updates)
+        urow.addWidget(self.btn_updates)
+        self.btn_download = Button(t("settings.update_download"), "primary", "download", on_click=self._open_download)
+        self.btn_download.setVisible(False)
+        urow.addWidget(self.btn_download)
+        urow.addStretch()
+        self.about.body.addLayout(urow)
+        self._update = None
+
         lay.addStretch()
         btns = hbox(spacing=SP["sm"])
         self.btns = btns
@@ -214,6 +232,30 @@ class SettingsDialog(QDialog):
         account.disconnect()
         self.account_changed = True
         self._account_ui()
+
+    # ── about / updates ──────────────────────────────────────────────────────
+    def _check_updates(self):
+        self.btn_updates.set_loading(True)
+        self.about_status.setText(t("settings.checking"))
+
+        def done(res):
+            self.btn_updates.set_loading(False)
+            if isinstance(res, Exception) or res.get("error"):
+                err = res.get("error") if isinstance(res, dict) else str(res)
+                self.about_status.setText(t("settings.update_failed", error=err))
+                return
+            self._update = res
+            if res["available"]:
+                self.about_status.setText(t("settings.update_available", version=res["latest"]))
+                self.btn_download.setVisible(True)
+            else:
+                self.about_status.setText(t("settings.up_to_date", version=config.VERSION))
+            QTimer.singleShot(0, self._fit)
+        run_async(self, lambda: updates.check_latest(), done)
+
+    def _open_download(self):
+        u = self._update or {}
+        QDesktopServices.openUrl(QUrl(u.get("download") or u.get("url") or updates.RELEASES_URL))
 
     # ── Steam Family ─────────────────────────────────────────────────────────
     def _fam_ui(self, error: str = ""):

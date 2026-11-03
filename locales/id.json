@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} dari {cap} game yang ditampilkan akun gratis di profilnya.",
  "sync.profile_cap": "Kamu memilih {n} game untuk profilmu, tapi akun gratis hanya menampilkan {cap}: {cap} game pertama yang kamu taruh di disc. Sembunyikan beberapa, atau dukung di Ko-fi (pimpmysteam.com/donate) untuk menampilkan semuanya.",
  "action.reload_cover": "Muat ulang sampul",
- "cover.reloaded": "Mencari sampul lagi…"
+ "cover.reloaded": "Mencari sampul lagi…",
+ "settings.about": "Tentang",
+ "settings.check_updates": "Periksa pembaruan",
+ "settings.checking": "Memeriksa…",
+ "settings.up_to_date": "Sudah yang terbaru — {version} adalah rilis terbaru.",
+ "settings.update_available": "Steam Shelf {version} sudah tersedia.",
+ "settings.update_download": "Unduh",
+ "settings.update_failed": "Tidak bisa memeriksa pembaruan: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

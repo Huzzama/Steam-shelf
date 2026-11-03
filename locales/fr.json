@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} des {cap} jeux qu'un compte gratuit affiche sur son profil.",
  "sync.profile_cap": "Tu as choisi {n} jeux pour ton profil, mais un compte gratuit en affiche {cap} : les {cap} premiers que tu as mis sur un disque. Masques-en quelques-uns, ou soutiens le projet sur Ko-fi (pimpmysteam.com/donate) pour tous les afficher.",
  "action.reload_cover": "Recharger la jaquette",
- "cover.reloaded": "Nouvelle recherche de la jaquette…"
+ "cover.reloaded": "Nouvelle recherche de la jaquette…",
+ "settings.about": "À propos",
+ "settings.check_updates": "Rechercher des mises à jour",
+ "settings.checking": "Recherche…",
+ "settings.up_to_date": "Vous êtes à jour — {version} est la dernière version.",
+ "settings.update_available": "Steam Shelf {version} est disponible.",
+ "settings.update_download": "Télécharger",
+ "settings.update_failed": "Impossible de vérifier les mises à jour : {error}",
+ "settings.version": "Steam Shelf {version}"
 }

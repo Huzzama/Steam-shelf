@@ -24,6 +24,24 @@ def _card_platform() -> None:
         os.environ["QT_QPA_PLATFORM"] = "xcb;wayland"
 
 
+def _quiet_qt() -> None:
+    """
+    Two harmless messages Qt prints on some Linux systems, silenced:
+      * xkbcommon "unrecognized keysym … on left-hand side" — the host's X11 Compose
+        file names keysyms that the libxkbcommon in use does not know yet (one line
+        per keysym, the moment a text field gets focus). Compose still works.
+      * qt.text.font.db "OpenType support missing for Inter, script N" (info level) — the bundled
+        Inter has no shaping tables for a script shown in the language list (Hindi…);
+        Qt falls back to a system font for those glyphs by itself.
+    """
+    if sys.platform.startswith("linux"):
+        os.environ.setdefault("XKB_LOG_LEVEL", "critical")
+    rule = "qt.text.font.db.info=false"            # it is an info-level message, not a warning
+    have = os.environ.get("QT_LOGGING_RULES", "")
+    if rule not in have:
+        os.environ["QT_LOGGING_RULES"] = f"{have};{rule}" if have else rule
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(prog="SteamShelf", add_help=True)
     ap.add_argument("--agent", action="store_true")
@@ -51,6 +69,7 @@ def main() -> int:
 
     if args.prompt or args.prompt_image:
         _card_platform()
+    _quiet_qt()
     from PySide6.QtWidgets import QApplication
     from ui import theme
 

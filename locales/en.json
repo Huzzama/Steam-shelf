@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} of the {cap} games a free account shows on its profile.",
  "sync.profile_cap": "You picked {n} games for your profile, but a free account shows {cap}: the first {cap} you put on a disc. Hide some, or support on Ko-fi (pimpmysteam.com/donate) to show them all.",
  "action.reload_cover": "Reload the cover",
- "cover.reloaded": "Looking for the cover again…"
+ "cover.reloaded": "Looking for the cover again…",
+ "settings.about": "About",
+ "settings.check_updates": "Check for updates",
+ "settings.checking": "Checking…",
+ "settings.up_to_date": "You're up to date — {version} is the newest release.",
+ "settings.update_available": "Steam Shelf {version} is available.",
+ "settings.update_download": "Download",
+ "settings.update_failed": "Could not check for updates: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

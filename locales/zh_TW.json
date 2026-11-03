@@ -216,5 +216,13 @@
  "sync.profile_count": "免費帳號可在個人檔案中顯示 {cap} 款遊戲,你已選 {n} 款。",
  "sync.profile_cap": "你為個人檔案選了 {n} 款遊戲,但免費帳號只顯示 {cap} 款:也就是你最先放進光碟的 {cap} 款。可以隱藏一些,或在 Ko-fi(pimpmysteam.com/donate)上支持本專案,以顯示全部。",
  "action.reload_cover": "重新載入封面",
- "cover.reloaded": "正在重新尋找封面…"
+ "cover.reloaded": "正在重新尋找封面…",
+ "settings.about": "關於",
+ "settings.check_updates": "檢查更新",
+ "settings.checking": "正在檢查…",
+ "settings.up_to_date": "已是最新版本 — {version} 是最新發行版。",
+ "settings.update_available": "Steam Shelf {version} 已可下載。",
+ "settings.update_download": "下載",
+ "settings.update_failed": "無法檢查更新：{error}",
+ "settings.version": "Steam Shelf {version}"
 }

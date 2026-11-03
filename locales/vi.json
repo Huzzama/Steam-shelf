@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} trong số {cap} game mà tài khoản miễn phí hiển thị trên hồ sơ.",
  "sync.profile_cap": "Bạn đã chọn {n} game cho hồ sơ, nhưng tài khoản miễn phí chỉ hiển thị {cap} game: {cap} game đầu tiên bạn đưa vào đĩa. Hãy ẩn bớt, hoặc ủng hộ trên Ko-fi (pimpmysteam.com/donate) để hiển thị tất cả.",
  "action.reload_cover": "Tải lại bìa",
- "cover.reloaded": "Đang tìm lại bìa…"
+ "cover.reloaded": "Đang tìm lại bìa…",
+ "settings.about": "Giới thiệu",
+ "settings.check_updates": "Kiểm tra cập nhật",
+ "settings.checking": "Đang kiểm tra…",
+ "settings.up_to_date": "Bạn đang dùng bản mới nhất — {version} là bản phát hành mới nhất.",
+ "settings.update_available": "Đã có Steam Shelf {version}.",
+ "settings.update_download": "Tải về",
+ "settings.update_failed": "Không kiểm tra được cập nhật: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

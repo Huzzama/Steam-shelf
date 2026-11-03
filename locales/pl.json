@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} z {cap} gier, które darmowe konto pokazuje na profilu.",
  "sync.profile_cap": "Wybrano {n} gier na profil, ale darmowe konto pokazuje {cap}: pierwsze {cap}, które trafiły na płytę. Ukryj kilka albo wesprzyj projekt na Ko-fi (pimpmysteam.com/donate), aby pokazać wszystkie.",
  "action.reload_cover": "Wczytaj okładkę ponownie",
- "cover.reloaded": "Ponowne szukanie okładki…"
+ "cover.reloaded": "Ponowne szukanie okładki…",
+ "settings.about": "O programie",
+ "settings.check_updates": "Sprawdź aktualizacje",
+ "settings.checking": "Sprawdzanie…",
+ "settings.up_to_date": "Masz najnowszą wersję — {version} to ostatnie wydanie.",
+ "settings.update_available": "Dostępny jest Steam Shelf {version}.",
+ "settings.update_download": "Pobierz",
+ "settings.update_failed": "Nie udało się sprawdzić aktualizacji: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

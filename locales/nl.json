@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} van de {cap} games die een gratis account op zijn profiel toont.",
  "sync.profile_cap": "Je koos {n} games voor je profiel, maar een gratis account toont er {cap}: de eerste {cap} die je op een disc zette. Verberg er een paar, of steun het project op Ko-fi (pimpmysteam.com/donate) om ze allemaal te tonen.",
  "action.reload_cover": "Cover opnieuw laden",
- "cover.reloaded": "Cover wordt opnieuw gezocht…"
+ "cover.reloaded": "Cover wordt opnieuw gezocht…",
+ "settings.about": "Over",
+ "settings.check_updates": "Controleren op updates",
+ "settings.checking": "Controleren…",
+ "settings.up_to_date": "Je bent bij — {version} is de nieuwste versie.",
+ "settings.update_available": "Steam Shelf {version} is beschikbaar.",
+ "settings.update_download": "Downloaden",
+ "settings.update_failed": "Kon niet op updates controleren: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

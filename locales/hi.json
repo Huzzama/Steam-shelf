@@ -216,5 +216,13 @@
  "sync.profile_count": "मुफ़्त अकाउंट अपनी प्रोफ़ाइल पर जितने {cap} गेम दिखाता है, उनमें से {n}।",
  "sync.profile_cap": "आपने प्रोफ़ाइल के लिए {n} गेम चुने हैं, लेकिन मुफ़्त अकाउंट {cap} दिखाता है: वे पहले {cap} जो आपने डिस्क पर रखे। कुछ को छिपाएँ, या सभी दिखाने के लिए Ko-fi (pimpmysteam.com/donate) पर प्रोजेक्ट को सपोर्ट करें।",
  "action.reload_cover": "कवर फिर से लोड करें",
- "cover.reloaded": "कवर फिर से खोजा जा रहा है…"
+ "cover.reloaded": "कवर फिर से खोजा जा रहा है…",
+ "settings.about": "परिचय",
+ "settings.check_updates": "अपडेट देखें",
+ "settings.checking": "जाँच हो रही है…",
+ "settings.up_to_date": "आप अप-टू-डेट हैं — {version} सबसे नया संस्करण है।",
+ "settings.update_available": "Steam Shelf {version} उपलब्ध है।",
+ "settings.update_download": "डाउनलोड",
+ "settings.update_failed": "अपडेट की जाँच नहीं हो सकी: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} จาก {cap} เกมที่บัญชีฟรีแสดงบนโปรไฟล์",
  "sync.profile_cap": "คุณเลือกเกมสำหรับโปรไฟล์ {n} เกม แต่บัญชีฟรีแสดงได้ {cap} เกม คือ {cap} เกมแรกที่คุณใส่ลงแผ่น ซ่อนบางเกม หรือสนับสนุนบน Ko-fi (pimpmysteam.com/donate) เพื่อแสดงทั้งหมด",
  "action.reload_cover": "โหลดปกใหม่",
- "cover.reloaded": "กำลังค้นหาปกอีกครั้ง…"
+ "cover.reloaded": "กำลังค้นหาปกอีกครั้ง…",
+ "settings.about": "เกี่ยวกับ",
+ "settings.check_updates": "ตรวจสอบอัปเดต",
+ "settings.checking": "กำลังตรวจสอบ…",
+ "settings.up_to_date": "คุณใช้เวอร์ชันล่าสุดแล้ว — {version} คือรุ่นใหม่ล่าสุด",
+ "settings.update_available": "Steam Shelf {version} พร้อมให้ใช้งานแล้ว",
+ "settings.update_download": "ดาวน์โหลด",
+ "settings.update_failed": "ตรวจสอบอัปเดตไม่ได้: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

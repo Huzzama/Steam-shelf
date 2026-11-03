@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} / {cap} pelistä, jotka ilmaistili näyttää profiilissaan.",
  "sync.profile_cap": "Valitsit profiiliisi {n} peliä, mutta ilmaistili näyttää {cap}: ensimmäiset {cap}, jotka olet laittanut levylle. Piilota joitain tai tue Ko-fissa (pimpmysteam.com/donate), niin näet ne kaikki.",
  "action.reload_cover": "Lataa kansi uudelleen",
- "cover.reloaded": "Etsitään kantta uudelleen…"
+ "cover.reloaded": "Etsitään kantta uudelleen…",
+ "settings.about": "Tietoja",
+ "settings.check_updates": "Tarkista päivitykset",
+ "settings.checking": "Tarkistetaan…",
+ "settings.up_to_date": "Olet ajan tasalla — {version} on uusin julkaisu.",
+ "settings.update_available": "Steam Shelf {version} on saatavilla.",
+ "settings.update_download": "Lataa",
+ "settings.update_failed": "Päivityksiä ei voitu tarkistaa: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

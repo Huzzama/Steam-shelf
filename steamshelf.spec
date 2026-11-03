@@ -43,6 +43,13 @@ def _keep(entry):
 
 
 a.binaries = [b for b in a.binaries if _keep(b)]
+
+# Keyboard handling must come from the host, not the build machine: a bundled
+# libxkbcommon older than the host's X11 Compose file spits "unrecognized keysym"
+# errors at every text field (an AppImage built on Ubuntu 22.04, run on Arch).
+# Every desktop that can show a Qt window has libxkbcommon installed.
+if sys.platform.startswith("linux"):
+    a.binaries = [b for b in a.binaries if "libxkbcommon" not in b[0]]
 a.datas = [d for d in a.datas if _keep(d)]
 pyz = PYZ(a.pure)
 

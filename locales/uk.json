@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} із {cap} ігор, які безкоштовний акаунт показує в профілі.",
  "sync.profile_cap": "Ти вибрав(-ла) {n} ігор для профілю, але безкоштовний акаунт показує {cap}: перші {cap}, які ти записав(-ла) на диск. Приховай частину або підтримай нас на Ko-fi (pimpmysteam.com/donate), щоб показати всі.",
  "action.reload_cover": "Перезавантажити обкладинку",
- "cover.reloaded": "Шукаємо обкладинку знову…"
+ "cover.reloaded": "Шукаємо обкладинку знову…",
+ "settings.about": "Про програму",
+ "settings.check_updates": "Перевірити оновлення",
+ "settings.checking": "Перевірка…",
+ "settings.up_to_date": "У вас остання версія — {version} найновіший випуск.",
+ "settings.update_available": "Доступний Steam Shelf {version}.",
+ "settings.update_download": "Завантажити",
+ "settings.update_failed": "Не вдалося перевірити оновлення: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

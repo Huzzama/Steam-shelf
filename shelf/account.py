@@ -15,6 +15,8 @@ import re
 import time
 import urllib.error
 import urllib.request
+
+from shelf import net
 from typing import Optional
 
 import config
@@ -97,7 +99,7 @@ def api(path: str, tok: Optional[str] = None, timeout: float = 20, method: str =
         headers["Content-Type"] = content_type
     req = urllib.request.Request(api_url() + path, data=data, method=method, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:      # noqa: S310 — our own https API
+        with net.urlopen(req, timeout) as r:      # noqa: S310 — our own https API
             return json.loads(r.read(16 * 1024 * 1024) or b"{}")
     except urllib.error.HTTPError as e:
         detail = ""

@@ -216,5 +216,13 @@
  "sync.profile_count": "{n} din cele {cap} jocuri pe care un cont gratuit le arată pe profil.",
  "sync.profile_cap": "Ai ales {n} jocuri pentru profil, dar un cont gratuit arată {cap}: primele {cap} pe care le-ai pus pe un disc. Ascunde câteva sau susține-ne pe Ko-fi (pimpmysteam.com/donate) ca să le arăți pe toate.",
  "action.reload_cover": "Reîncarcă coperta",
- "cover.reloaded": "Se caută coperta din nou…"
+ "cover.reloaded": "Se caută coperta din nou…",
+ "settings.about": "Despre",
+ "settings.check_updates": "Caută actualizări",
+ "settings.checking": "Se caută…",
+ "settings.up_to_date": "Ești la zi — {version} este cea mai nouă versiune.",
+ "settings.update_available": "Steam Shelf {version} este disponibil.",
+ "settings.update_download": "Descarcă",
+ "settings.update_failed": "Nu s-au putut căuta actualizări: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

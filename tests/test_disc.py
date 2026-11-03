@@ -82,10 +82,11 @@ def test_image_reader_is_bounded(tmp_path):
     import io
     from shelf import disc as d
     raw = bytearray(build_iso(tag(), tmp_path / "x.iso").read_bytes())
-    pvd = 16 * 2048
-    root = pvd + 156
-    raw[root + 10:root + 14] = (2 ** 31).to_bytes(4, "little")              # root dir claims 2 GB
-    raw[root + 2:root + 6] = (10 ** 6).to_bytes(4, "little")                # …at a sector past the end
+    for n in (16, 17):                                                         # primary and Joliet
+        assert raw[n * 2048 + 1:n * 2048 + 6] == b"CD001" and raw[n * 2048] in (1, 2)
+        root = n * 2048 + 156
+        raw[root + 10:root + 14] = (2 ** 31).to_bytes(4, "little")          # root dir claims 2 GB
+        raw[root + 2:root + 6] = (10 ** 6).to_bytes(4, "little")            # …at a sector past the end
     assert d.read_tag_from_image(io.BytesIO(bytes(raw))) == (None, True)
 
 
@@ -107,3 +108,23 @@ def test_windows_image_comes_from_imapi_with_pycdlib_as_fallback(tmp_path, monke
     monkeypatch.setattr(imapi, "build", broken)
     out = disc.build_iso(tag, tmp_path / "b.iso")    # falls back, still a good image
     assert read_tag_from_iso(out).disc_id == tag.disc_id
+
+
+def test_reads_level1_image_through_joliet(tmp_path):
+    """Windows (IMAPI) writes ISO 9660 level 1: STEAMSHELF is STEAMSHE in the primary tree.
+    The tag has to be found through Joliet, which keeps the real names."""
+    import io
+
+    import pycdlib
+
+    from shelf import disc
+    raw = disc.DiscTag(store="steam", game_id="1259420", title="Days Gone").to_json().encode()
+    iso = pycdlib.PyCdlib()
+    iso.new(interchange_level=1, joliet=3, vol_ident="DAYS_GONE")
+    iso.add_directory("/STEAMSHE", joliet_path="/STEAMSHELF")
+    iso.add_fp(io.BytesIO(raw), len(raw), "/STEAMSHE/DISC.JSO;1", joliet_path="/STEAMSHELF/DISC.JSON")
+    out = tmp_path / "imapi.iso"
+    iso.write(str(out))
+    iso.close()
+    tag = disc.read_tag_from_iso(out)
+    assert tag is not None and tag.game_id == "1259420"

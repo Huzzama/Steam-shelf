@@ -239,6 +239,11 @@ eye button on a Library row. A hidden game stays in your history; the next sync
 tells the server. If more than 100 are marked visible, the profile shows the
 first 100 you put on a disc and the app says so.
 
+## Updates
+
+Settings › About shows the version and checks GitHub for a newer release
+(**Check for updates** — nothing is downloaded until you press Download).
+
 ## Languages
 
 The same 26 languages as Steam Curator (Settings › Language, or the system

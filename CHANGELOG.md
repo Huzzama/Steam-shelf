@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0] - 2026-11-03
+
+- Linux: the AppImage could not talk to PimpMySteam or SteamGridDB on Arch,
+  Fedora or the Steam Deck ("offline" when saving a token) — the bundled OpenSSL
+  looked for certificates where Ubuntu keeps them. Every https call now uses the
+  certificate bundle shipped inside the app (certifi).
+- Linux: no more `xkbcommon: ERROR: … unrecognized keysym` lines when a text
+  field gets focus (the AppImage now uses the system's keyboard library), and
+  no `OpenType support missing for "Inter"` warning.
+- Discs burned on Windows are now read on Linux (ISO 9660 level-1 names were
+  only looked up in the primary descriptor; the Joliet tree is used first).
+- Settings → About: the version and **Check for updates** (GitHub releases),
+  with a direct download for this OS when a newer version exists.
+
 ## [1.0.0] - 2026-10-06
 
 First release. Windows and Linux.

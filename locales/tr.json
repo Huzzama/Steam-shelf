@@ -216,5 +216,13 @@
  "sync.profile_count": "Ücretsiz bir hesabın profilinde gösterdiği {cap} oyunun {n} tanesi.",
  "sync.profile_cap": "Profilin için {n} oyun seçtin ama ücretsiz bir hesap {cap} oyun gösterir: bir diske koyduğun ilk {cap} oyun. Birkaçını gizle ya da hepsini göstermek için Ko-fi'de (pimpmysteam.com/donate) projeyi destekle.",
  "action.reload_cover": "Kapağı yeniden yükle",
- "cover.reloaded": "Kapak yeniden aranıyor…"
+ "cover.reloaded": "Kapak yeniden aranıyor…",
+ "settings.about": "Hakkında",
+ "settings.check_updates": "Güncellemeleri denetle",
+ "settings.checking": "Denetleniyor…",
+ "settings.up_to_date": "Güncelsiniz — {version} en yeni sürüm.",
+ "settings.update_available": "Steam Shelf {version} kullanıma hazır.",
+ "settings.update_download": "İndir",
+ "settings.update_failed": "Güncellemeler denetlenemedi: {error}",
+ "settings.version": "Steam Shelf {version}"
 }

@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Optional
 
 import config
+from shelf import net
 from shelf.disc import DiscTag, build_iso, disc_files, volume_label
 from shelf.stores import Steam
 
@@ -27,7 +28,7 @@ UA = {"User-Agent": f"SteamShelf/{config.VERSION} (+https://pimpmysteam.com)"}
 
 def _get(url: str, timeout: float = 12) -> bytes:
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:    # noqa: S310 — https Steam URLs only
+    with net.urlopen(req, timeout) as r:    # noqa: S310 — https Steam URLs only
         return r.read(8 * 1024 * 1024)
 
 
