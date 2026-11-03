@@ -2,6 +2,8 @@
 
 ## [1.1.0] - 2026-11-03
 
+- Linux, any distro: `curl -fsSL https://raw.githubusercontent.com/Huzzama/Steam-Shelf/main/install.sh | sh`
+  installs the latest AppImage for your user with an app-menu entry (run again to update).
 - Linux: the AppImage could not talk to PimpMySteam or SteamGridDB on Arch,
   Fedora or the Steam Deck ("offline" when saving a token) — the bundled OpenSSL
   looked for certificates where Ubuntu keeps them. Every https call now uses the

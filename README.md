@@ -13,6 +13,19 @@ Part of the PimpMySteam ecosystem, next to Steam Curator and Steam Grunge Editor
 Works on **Windows and Linux**. Steam games, and any other game you add to Steam
 (GOG, Epic, emulators…).
 
+## Install
+
+- **Windows**: `SteamShelf-x.y.z-setup.exe` from [Releases](https://github.com/Huzzama/Steam-Shelf/releases).
+- **Linux, any distro** (no root; installs the latest AppImage to `~/.local/bin/steam-shelf`
+  with an app-menu entry — run it again to update, `… | sh -s -- --uninstall` removes it):
+
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/Huzzama/Steam-Shelf/main/install.sh | sh
+  ```
+
+  Burning needs `xorriso` from your distro (`pacman -S libisoburn`, `apt install xorriso`,
+  `dnf install xorriso`); the installer says so if it is missing.
+
 ## Game mode and burner mode
 
 - **Game mode**: Steam Shelf starts in the background when you log in (no window).
@@ -98,7 +111,8 @@ other burning program (Brasero, K3b, ImgBurn…).
 Everything works the same: game mode, burner mode, the countdown card, testing
 with the virtual drive, burning, erasing. Any distribution with a desktop
 (GNOME, KDE Plasma, Xfce, Cinnamon, MATE, Budgie, LXQt…), on X11 or Wayland,
-with Steam installed natively, as a Flatpak or as a Snap.
+with Steam installed natively, as a Flatpak or as a Snap. The one-line installer
+above is the easy way; from source:
 
 ```
 sudo apt install python3-venv xorriso libxcb-cursor0   # Fedora: sudo dnf install xorriso xcb-util-cursor
