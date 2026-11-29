@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.2.0] - 2026-11-29
+
+### Disc art: a picture on the burned side of the disc
+- New **Disc art** tab: put the game and a picture on the same disc. The picture
+  is drawn by the data itself and shows in shades on the burned side, best with
+  light at an angle.
+- Layer editor: add the game's cover or any image, drag, resize (mouse wheel or
+  slider), rotate, opacity, order, show/hide, dark or light background. Design in
+  colour and check the **On disc** view, in up to 4 tones (smooth, no grain).
+  Each game keeps its design.
+- **Disc type** presets measured by the Disc Image Studio community (Ritek,
+  Verbatim, Philips DVD±R/RW, CD-R), picked automatically from the disc in the
+  drive. Thanks to them for sharing their measurements.
+- Optional calibration for other discs: tone test, sweep discs and a spokes
+  photo, measured on a photo in the app.
+- "Stop drawing at": for cheap discs whose outer edge refuses to be written.
+- DVDs on Linux and Windows (Windows: experimental); CDs on Linux (needs cdrdao).
+- **Game discs are now left open**, so a picture can be added later to the same
+  disc from the Disc art tab. Discs burned with older versions were closed and
+  can't take a picture; the tab offers a new copy of the game on a blank disc
+  (same disc identity, the old disc keeps working).
+- A Steam Shelf disc made on another PC is added to this shelf (with its cover)
+  when it goes in.
+
+### Colour themes
+- Settings → Theme: 15 presets (Violet Night, Cyberpunk, Forest, Ocean, Sakura,
+  Noir, Daylight, Paper…) or your own accent and background, with a preview.
+  Shared with Steam Curator and Steam Grunge Editor: pick it once, all three change.
+
+### Other
+- MIT license; TRADEMARKS.md (the PimpMySteam names and logos are not covered).
+
 ## [1.1.0] - 2026-11-03
 
 - Linux, any distro: `curl -fsSL https://raw.githubusercontent.com/Huzzama/Steam-Shelf/main/install.sh | sh`
