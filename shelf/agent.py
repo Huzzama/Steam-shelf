@@ -121,6 +121,8 @@ class Agent:
                 log.info("virtual drive: %s is not a test started from the app: left alone", tag.title)
                 return
             burned = tag
+            if not test and collection.adopt(burned, drive):       # a disc made on another PC
+                log.info("%s: %s was made on another PC: added to this shelf", drive, burned.title)
             tag = collection.resolve(tag)
             log.info("%s: %s (%s)%s", drive, tag.title, tag.key,
                      f", disc says {burned.key}" if burned.key != tag.key else "")

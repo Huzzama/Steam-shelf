@@ -91,6 +91,15 @@ class SettingsDialog(QDialog):
         self.sg.body.addWidget(self.sg_help)
         self._sg_ui()
 
+        # theme (shared with Steam Curator and Grunge Editor)
+        from ui import theme as _theme
+        from ui.theme_picker import ThemePicker, title as theme_title
+        lay.addWidget(label(theme_title(i18n.language()).upper(), "eyebrow"))
+        tcard = Card(padding=SP["md"], spacing=SP["sm"])
+        tcard.body.addWidget(ThemePicker(i18n.language(), _theme.CLASSIC_C))
+        lay.addWidget(tcard)
+        lay.addWidget(Divider())
+
         # language
         row = hbox(spacing=SP["md"])
         row.addWidget(label(t("settings.language"), "body", wrap=True), 1)

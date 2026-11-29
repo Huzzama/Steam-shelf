@@ -316,9 +316,10 @@ def _burn_linux(iso: Path, drive: str) -> None:
         raise BurnError("no_disc")
     if not state["blank"] and not state["overwriteable"]:
         raise BurnError("not_blank", state["profile"])
-    # cdrecord emulation: one closed session, readable in every drive; overwriteable
-    # media (DVD+RW, BD-RE) are simply written again from the start
-    rc, out = _run([exe, "-as", "cdrecord", "-v", "-eject", f"dev={drive}", str(iso)], 1800)
+    # cdrecord emulation. -multi leaves the disc open (appendable): the game sits on the inner
+    # ring and a picture can be added around it later (Disc art). Overwriteable media
+    # (DVD+RW, BD-RE) are simply written again from the start.
+    rc, out = _run([exe, "-as", "cdrecord", "-v", "-eject", "-multi", f"dev={drive}", str(iso)], 1800)
     if rc != 0:
         problem = _last_problem(out)
         low = out.lower()

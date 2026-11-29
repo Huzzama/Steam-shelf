@@ -118,3 +118,25 @@ def mark(disc_id: str, **changes) -> None:
                 from shelf import history
                 history.record(e.store, e.game_id, e.title)
     save(entries)
+
+
+def adopt(tag: DiscTag, drive: str = "") -> bool:
+    """A Steam Shelf disc made on another PC went in: put it on this shelf (burned), with the
+    cover burned on the disc if this PC has none for the game. True if it was new here."""
+    if find(tag.disc_id) is not None:
+        return False
+    e = ShelfEntry.from_tag(tag)
+    e.burned = True
+    upsert(e)
+    if drive:
+        try:
+            from shelf import media, sources
+            dst = media.cover_path(tag.store, tag.game_id)
+            if not dst.is_file():
+                src = sources.cover(drive, tag.disc_id)
+                if src is not None:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    dst.write_bytes(src.read_bytes())
+        except Exception:            # noqa: BLE001 — the cover is a nicety
+            pass
+    return True

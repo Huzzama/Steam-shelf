@@ -84,7 +84,7 @@ $fsi.FileSystemsToCreate = 3                     # ISO 9660 + Joliet
 $fsi.VolumeName = $env:SHELF_LABEL
 $fsi.Root.AddTree($env:SHELF_SRC, $false)
 $res = $fsi.CreateResultImage()
-$fmt.ForceMediaToBeClosed = $true                # one session, readable in every drive
+$fmt.ForceMediaToBeClosed = $false               # left open: a picture can be added later (Disc art)
 $fmt.Write($res.ImageStream)
 try { $rec.EjectMedia() } catch { }
 Write-Output 'BURNED'
@@ -157,3 +157,104 @@ def burn(files: dict[str, bytes], label: str, drive: str) -> None:
         raise BurnError(code, msg if code == "failed" else last)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
+
+
+# ── disc art (DVD): what is in the drive, and burning a prepared image ─────────
+
+_FIND_REC = r"""
+$ErrorActionPreference = 'Stop'
+$want = $env:SHELF_DRIVE + '\'
+$master = New-Object -ComObject IMAPI2.MsftDiscMaster2
+$rec = $null
+foreach ($id in $master) {
+  $r = New-Object -ComObject IMAPI2.MsftDiscRecorder2
+  $r.InitializeDiscRecorder($id)
+  if (@($r.VolumePathNames) -contains $want) { $rec = $r }
+}
+if ($rec -eq $null) { Write-Output 'NO_DRIVE'; exit 2 }
+$fmt = New-Object -ComObject IMAPI2.MsftDiscFormat2Data
+$fmt.Recorder = $rec
+$fmt.ClientName = 'Steam Shelf'
+try { $ok = $fmt.IsCurrentMediaSupported($rec) } catch { Write-Output 'NO_DISC'; exit 3 }
+if (-not $ok) { Write-Output 'NO_DISC'; exit 3 }
+"""
+
+_INFO = _FIND_REC + r"""
+$blank = $fmt.MediaPhysicallyBlank -or $fmt.MediaHeuristicallyBlank
+$state = [int]$fmt.CurrentMediaStatus             # 4 = appendable
+$app = [int](($state -band 4) -ne 0)
+$nwa = 0
+if ($app -eq 1) { try { $nwa = $fmt.NextWritableAddress } catch { $nwa = 0 } }
+Write-Output ('INFO ' + [int]$fmt.CurrentPhysicalMediaType + ' ' + [int]$blank + ' ' + $fmt.TotalSectorsOnMedia + ' ' + $app + ' ' + $nwa)
+"""
+
+_BURN_IMAGE = _FIND_REC + r"""
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+public static class ShelfStream {
+  [DllImport("shlwapi.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
+  static extern void SHCreateStreamOnFileEx(string file, uint mode, uint attrs, bool create, IStream template, out IStream stream);
+  public static IStream Open(string path) { IStream s; SHCreateStreamOnFileEx(path, 0x20, 0, false, null, out s); return s; }
+}
+'@
+if (-not ($fmt.MediaPhysicallyBlank -or $fmt.MediaHeuristicallyBlank)) { Write-Output 'NOT_BLANK'; exit 4 }
+$fmt.ForceMediaToBeClosed = $true
+$stream = [ShelfStream]::Open($env:SHELF_ISO)
+$fmt.Write($stream)
+try { $rec.EjectMedia() } catch { }
+Write-Output 'BURNED'
+"""
+
+# IMAPI_MEDIA_PHYSICAL_TYPE → (media, kind)
+_TYPES = {2: ("cd", "CD-R"), 3: ("cd", "CD-RW"), 6: ("dvd", "DVD+R"), 7: ("dvd", "DVD+RW"),
+          8: ("", "DVD+R DL"), 9: ("dvd", "DVD-R"), 10: ("dvd", "DVD-RW"), 11: ("", "DVD-R DL"),
+          13: ("", "DVD+RW DL"), 18: ("", "BD-R"), 19: ("", "BD-RE")}
+
+
+def disc_info(drive: str):
+    """What disc is in `drive` ('E:'), as a discart_job.Drive. CD art needs a raw writer that
+    Windows does not offer through IMAPI's data writer, so on Windows only DVDs are drawn."""
+    from shelf.discart_job import Drive
+    import re
+    if not re.fullmatch(r"[A-Za-z]:", drive or ""):
+        return Drive(drive, "", "", False, None, "", "no_disc")
+    try:
+        rc, last, msg = _powershell(_INFO, {"SHELF_DRIVE": drive.upper()}, 60)
+    except (OSError, subprocess.TimeoutExpired):
+        return Drive(drive, "", "", False, None, "", "unknown")
+    if not last.startswith("INFO "):
+        return Drive(drive, "", "", False, None, "", "no_disc")
+    parts = last.split()
+    typ, blank, sectors = parts[1], parts[2], parts[3]
+    appendable = len(parts) > 4 and parts[4] == "1"
+    nwa = int(parts[5]) if len(parts) > 5 and parts[5].isdigit() and int(parts[5]) > 0 else None
+    media, kind = _TYPES.get(int(typ), ("", f"type {typ}"))
+    problem = ""
+    if "BD" in kind:
+        problem = "bluray"
+    elif "DL" in kind:
+        problem = "dual_layer"
+    elif media == "cd":
+        problem = "cd_windows"
+    elif not media:
+        problem = "unknown"
+    elif blank != "1" and not (appendable and nwa and media == "dvd"):
+        problem = "not_blank"
+    return Drive(drive, media, kind, blank == "1", int(sectors) or None, kind, problem, appendable, nwa)
+
+
+def burn_image(iso: Path, drive: str) -> None:
+    """Burn a prepared disc image (disc art) to the blank DVD in `drive` and eject it."""
+    from shelf.media import BurnError
+    import re
+    if not re.fullmatch(r"[A-Za-z]:", drive):
+        raise BurnError("no_disc")
+    rc, last, msg = _powershell(_BURN_IMAGE, {"SHELF_DRIVE": drive.upper(), "SHELF_ISO": str(Path(iso).resolve())},
+                                7200)
+    _log(f"burn image {drive} {Path(iso).name}: exit {rc}: {msg}")
+    if last == "BURNED":
+        return
+    code = {"NO_DRIVE": "no_disc", "NO_DISC": "no_disc", "NOT_BLANK": "not_blank"}.get(last.split(" ", 1)[0], "failed")
+    raise BurnError(code, msg if code == "failed" else last)

@@ -49,6 +49,11 @@ C = {
     "orange":        "#fb923c",
 }
 
+# the colour theme picked in any PimpMySteam app (shared file), applied before anything reads C
+CLASSIC_C = (C["accent"], C["bg"])               # this app's own colours, for the "Classic" tile
+from ui import palette_presets as _palette     # noqa: E402
+THEMED = _palette.apply_saved(C)
+
 PRIORITY = {"S": C["gold"], "A": C["green"], "B": C["accent"], "C": C["text_dim"]}
 PRIORITY_DIM = {"S": C["gold_dim"], "A": C["green_dim"], "B": C["accent_dim"], "C": C["surface_3"]}
 

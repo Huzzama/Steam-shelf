@@ -84,6 +84,7 @@ class DiscCard(Card):
         act(t("action.simulate"), "play", lambda: self.win.simulate_disc(tag))
         act(t("action.eject"), "log-out", lambda: self.win.eject_test(tag))
         act(t("action.burn"), "disc-3", lambda: self.win.burn_disc(tag))
+        act(t("action.burn_art"), "image", lambda: self.win.disc_art(tag))
         act(t("action.another_game"), "refresh-cw", lambda: self.win.another_game(self.entry))
         if self.entry.store != "steam":          # Steam games: change it in Steam / Grunge Editor instead
             act(t("action.cover"), "image", lambda: self.win.change_cover(self.entry))
@@ -242,7 +243,8 @@ class MainWindow(QMainWindow):
         brand.addWidget(label("STEAM SHELF", "title", family="display", size="3xl"))
         head.addLayout(brand)
         head.addSpacing(SP["xl"])
-        self.tabs = Segmented([("shelf", t("tab.shelf")), ("library", t("tab.library"))], "shelf")
+        self.tabs = Segmented([("shelf", t("tab.shelf")), ("library", t("tab.library")), ("art", t("tab.art"))],
+                              "shelf")
         self.tabs.changed.connect(self._tab)
         head.addWidget(self.tabs, 0, Qt.AlignmentFlag.AlignVCenter)
         head.addStretch(1)
@@ -266,6 +268,10 @@ class MainWindow(QMainWindow):
         # library
         self.library = LibraryPage(self)
         self.pages.addWidget(self.library)
+        # disc art
+        from ui.disc_art import DiscArtPage
+        self.art = DiscArtPage(self)
+        self.pages.addWidget(self.art)
         lay.addWidget(self.pages, 1)
 
         foot = hbox(spacing=SP["md"])
@@ -289,7 +295,9 @@ class MainWindow(QMainWindow):
         self.refresh_status()
 
     def _tab(self, key: str):
-        self.pages.setCurrentIndex(0 if key == "shelf" else 1)
+        self.pages.setCurrentIndex({"shelf": 0, "library": 1, "art": 2}.get(key, 0))
+        if key == "art":
+            self.art.activate()
         if key == "library" and not self._library_loaded:
             self._library_loaded = True
             self.library.load()
@@ -513,6 +521,12 @@ class MainWindow(QMainWindow):
                 self.sync_shelf()
             run_async(self, lambda: media.burn(iso, drive, tag), done)
         self._with_iso(tag, burn, t("iso.preparing"))
+
+    def disc_art(self, tag: DiscTag | None = None):
+        """The Disc art tab, with this disc's game picked."""
+        self.tabs.set_current("art")
+        if tag is not None:
+            self.art.select_disc(tag.disc_id)
 
     def save_iso(self, tag: DiscTag):
         def save(iso: Path):
