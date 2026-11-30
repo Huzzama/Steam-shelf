@@ -96,7 +96,7 @@ class SettingsDialog(QDialog):
         from ui.theme_picker import ThemePicker, title as theme_title
         lay.addWidget(label(theme_title(i18n.language()).upper(), "eyebrow"))
         tcard = Card(padding=SP["md"], spacing=SP["sm"])
-        tcard.body.addWidget(ThemePicker(i18n.language(), _theme.CLASSIC_C))
+        tcard.body.addWidget(ThemePicker(i18n.language(), _theme.CLASSIC_C, skeleton="shelf"))
         lay.addWidget(tcard)
         lay.addWidget(Divider())
 
